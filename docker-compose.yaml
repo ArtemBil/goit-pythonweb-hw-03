@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  web:
+    build: .
+    container_name: homework_3
+    command: python main.py
+    volumes:
+      - .:/app
+      - ./storage/data.json:/app/storage/data.json
+    ports:
+      - "3000:3000"
+    restart: unless-stopped
+
+
